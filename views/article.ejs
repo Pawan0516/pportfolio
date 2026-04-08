@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= article.title.en %> | Pawan Parmar</title>
+    <link rel="stylesheet" href="/css/tailwind.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-dark text-light font-['Poppins']">
+    <header class="sticky top-0 z-50 px-6 md:px-24 py-5 bg-dark/90 backdrop-blur-xl border-b border-white/10">
+        <div class="container mx-auto flex flex-wrap gap-4 items-center justify-between">
+            <a href="/" class="text-xl md:text-2xl font-bold bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent">Pawan Parmar</a>
+            <div class="flex items-center gap-3">
+                <a href="/articles" class="text-sm font-bold px-4 py-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-colors">
+                    <i class="fas fa-book-open mr-2"></i>All Articles
+                </a>
+                <button id="language-toggle" class="text-sm font-bold px-4 py-2 rounded-xl border border-primary/30 bg-primary/10 text-primary hover:bg-primary/20 transition-colors">
+                    हिंदी
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-12 px-6 md:px-24">
+        <article class="container mx-auto max-w-5xl space-y-10">
+            <section class="space-y-6">
+                <div class="flex flex-wrap gap-3 text-xs font-bold uppercase tracking-widest">
+                    <span class="px-3 py-1 bg-primary/15 text-primary rounded-full"><%= article.category %></span>
+                    <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-white/50"><%= article.date %></span>
+                    <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-white/50"><%= article.readTime %></span>
+                </div>
+                <h1 class="text-3xl md:text-5xl font-black leading-tight tracking-tight lang-en"><%= article.title.en %></h1>
+                <h1 class="text-3xl md:text-5xl font-black leading-tight tracking-tight lang-hi hidden"><%= article.title.hi %></h1>
+                <div class="rounded-[2rem] overflow-hidden border border-white/10">
+                    <img src="<%= article.coverImage %>" alt="<%= article.title.en %>" class="w-full h-[16rem] md:h-[24rem] object-cover">
+                </div>
+                <p class="text-base md:text-lg text-white/75 leading-relaxed lang-en"><%= article.intro.en %></p>
+                <p class="text-base md:text-lg text-white/75 leading-relaxed lang-hi hidden"><%= article.intro.hi %></p>
+            </section>
+
+            <section class="bg-white/5 border border-white/10 rounded-[2rem] p-6 md:p-10 space-y-6">
+                <h2 class="text-2xl font-bold italic lang-en"><%= article.visualization.title.en %></h2>
+                <h2 class="text-2xl font-bold italic lang-hi hidden"><%= article.visualization.title.hi %></h2>
+
+                <% if (article.visualization.type === 'comparison') { %>
+                    <div class="space-y-6">
+                        <% article.visualization.rows.forEach((row) => { %>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-sm lang-en"><%= row.label.en %></span>
+                                    <span class="font-bold text-sm lang-hi hidden"><%= row.label.hi %></span>
+                                    <span class="text-xs text-white/40">Before <%= row.before %>% / After <%= row.after %>%</span>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="w-full bg-white/10 rounded-full h-2 overflow-hidden">
+                                        <div class="h-full bg-secondary" style="width: <%= row.before %>%"></div>
+                                    </div>
+                                    <div class="w-full bg-white/10 rounded-full h-2 overflow-hidden">
+                                        <div class="h-full bg-primary" style="width: <%= row.after %>%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        <% }) %>
+                    </div>
+                <% } %>
+
+                <% if (article.visualization.type === 'distribution') { %>
+                    <div class="space-y-6">
+                        <% article.visualization.rows.forEach((row) => { %>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-sm lang-en"><%= row.label.en %></span>
+                                    <span class="font-bold text-sm lang-hi hidden"><%= row.label.hi %></span>
+                                    <span class="text-xs text-white/40"><%= row.value %>%</span>
+                                </div>
+                                <div class="w-full bg-white/10 rounded-full h-2 overflow-hidden">
+                                    <div class="h-full bg-primary" style="width: <%= row.value %>%"></div>
+                                </div>
+                            </div>
+                        <% }) %>
+                    </div>
+                <% } %>
+            </section>
+
+            <% article.sections.forEach((section) => { %>
+                <section class="space-y-5">
+                    <h2 class="text-2xl md:text-3xl font-bold lang-en"><%= section.heading.en %></h2>
+                    <h2 class="text-2xl md:text-3xl font-bold lang-hi hidden"><%= section.heading.hi %></h2>
+                    <ul class="space-y-3">
+                        <% section.points.forEach((point) => { %>
+                            <li class="p-5 rounded-2xl bg-white/5 border border-white/10">
+                                <p class="text-white/75 leading-relaxed lang-en"><%= point.en %></p>
+                                <p class="text-white/75 leading-relaxed lang-hi hidden"><%= point.hi %></p>
+                            </li>
+                        <% }) %>
+                    </ul>
+                </section>
+            <% }) %>
+
+            <section class="p-6 md:p-10 rounded-[2rem] bg-primary/10 border border-primary/30">
+                <h3 class="text-xl font-black text-primary mb-4 lang-en">Final Takeaway</h3>
+                <h3 class="text-xl font-black text-primary mb-4 lang-hi hidden">अंतिम निष्कर्ष</h3>
+                <p class="text-white/90 leading-relaxed lang-en"><%= article.takeaway.en %></p>
+                <p class="text-white/90 leading-relaxed lang-hi hidden"><%= article.takeaway.hi %></p>
+            </section>
+        </article>
+    </main>
+
+    <script>
+        (function () {
+            const toggle = document.getElementById('language-toggle');
+            let current = 'en';
+
+            function switchLanguage(lang) {
+                const showEnglish = lang === 'en';
+                document.querySelectorAll('.lang-en').forEach((el) => el.classList.toggle('hidden', !showEnglish));
+                document.querySelectorAll('.lang-hi').forEach((el) => el.classList.toggle('hidden', showEnglish));
+                toggle.textContent = showEnglish ? 'हिंदी' : 'English';
+                current = lang;
+            }
+
+            toggle.addEventListener('click', () => {
+                switchLanguage(current === 'en' ? 'hi' : 'en');
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,688 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pawan Parmar | Portfolio</title>
+    <link rel="stylesheet" href="/css/tailwind.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-dark text-light font-['Poppins'] transition-colors duration-300 overflow-x-hidden">
+    <!-- Custom Cursor -->
+    <div id="custom-cursor" class="fixed w-2 h-2 bg-primary rounded-full pointer-events-none z-100 transition-transform duration-100 ease-out hidden md:block"></div>
+    <div id="custom-cursor-outline" class="fixed w-8 h-8 border border-primary/50 rounded-full pointer-events-none z-99 transition-all duration-300 ease-out hidden md:block"></div>
+
+    <!-- Background Canvas -->
+    <canvas id="background-canvas" class="fixed top-0 left-0 w-full h-full -z-10 opacity-40"></canvas>
+
+    <!-- Header & Navigation -->
+    <header id="header" class="fixed top-0 left-0 w-full z-50 px-6 py-4 bg-dark/80 backdrop-blur-lg border-b border-white/5 flex justify-between items-center transition-all duration-500">
+        <h1 class="text-2xl font-bold bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent flex items-center">
+            Pawan Parmar
+        </h1>
+        <nav class="hidden md:flex items-center">
+            <ul class="flex items-center space-x-10">
+                <li><a href="#home" class="nav-link text-sm font-semibold tracking-wide hover:text-primary transition-colors active">Home</a></li>
+                <li><a href="#about" class="nav-link text-sm font-semibold tracking-wide hover:text-primary transition-colors">About</a></li>
+                <li><a href="#projects" class="nav-link text-sm font-semibold tracking-wide hover:text-primary transition-colors">Projects</a></li>
+                <li><a href="#blog" class="nav-link text-sm font-semibold tracking-wide hover:text-primary transition-colors">Blog</a></li>
+                <li><a href="/certifications" class="nav-link text-sm font-semibold tracking-wide hover:text-primary transition-colors">Certifications</a></li>
+                <li><a href="#contact" class="nav-link text-sm font-semibold tracking-wide hover:text-primary transition-colors">Contact</a></li>
+            </ul>
+            <div class="h-6 w-px bg-white/10 mx-8"></div>
+            <button id="theme-toggle" class="p-2.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all group active:scale-95">
+                <i class="fas fa-moon text-primary group-hover:rotate-12 transition-transform"></i>
+            </button>
+        </nav>
+        <button id="mobile-menu-toggle" type="button" class="md:hidden p-2 text-2xl text-primary bg-white/5 rounded-xl border border-white/10 active:scale-90 transition-transform" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+    <div id="mobile-menu" class="fixed inset-0 z-50 bg-dark/95 backdrop-blur-xl opacity-0 pointer-events-none transition-opacity duration-300 md:hidden">
+        <div class="h-full px-6 pt-24 pb-10 flex flex-col">
+            <button id="mobile-menu-close" type="button" class="self-end p-3 text-xl text-primary bg-white/5 rounded-xl border border-white/10 mb-10" aria-label="Close navigation menu">
+                <i class="fas fa-times"></i>
+            </button>
+            <nav class="flex-1">
+                <ul class="space-y-6 text-2xl font-bold tracking-wide">
+                    <li><a href="#home" class="mobile-nav-link nav-link block">Home</a></li>
+                    <li><a href="#about" class="mobile-nav-link nav-link block">About</a></li>
+                    <li><a href="#projects" class="mobile-nav-link nav-link block">Projects</a></li>
+                    <li><a href="#blog" class="mobile-nav-link nav-link block">Blog</a></li>
+                    <li><a href="/certifications" class="mobile-nav-link nav-link block">Certifications</a></li>
+                    <li><a href="#contact" class="mobile-nav-link nav-link block">Contact</a></li>
+                </ul>
+            </nav>
+            <button id="theme-toggle-mobile" type="button" class="mt-10 py-4 rounded-2xl bg-white/5 border border-white/10 text-sm font-bold tracking-widest uppercase flex items-center justify-center gap-3">
+                <i class="fas fa-moon text-primary"></i> Toggle Theme
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative">
+        <!-- Home Section -->
+        <section id="home" class="min-h-screen flex items-center px-6 md:px-12 lg:px-24 pt-20 overflow-hidden">
+            <div class="container mx-auto grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal-left space-y-10 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-[0.2em] uppercase">
+                        <span class="flex h-2 w-2 rounded-full bg-primary animate-ping"></span>
+                        Available for Work
+                    </div>
+                    <div class="space-y-4">
+                        <h2 class="text-6xl md:text-8xl lg:text-9xl font-black leading-[0.9] tracking-tighter">
+                            Hey, I'm <br><span class="text-primary italic">Pawan</span>
+                        </h2>
+                        <div class="h-1.5 w-32 bg-primary mx-auto lg:mx-0 rounded-full"></div>
+                    </div>
+                    <p class="text-lg md:text-xl text-white/60 max-w-xl mx-auto lg:mx-0 leading-relaxed lg:border-l-4 lg:border-primary/20 lg:pl-10">
+                        Every night we sleep without a guarantee of tomorrow, but we still set an alarm to wake up. That is hope.</p>
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-6 pt-6">
+                        <a href="https://github.com/Pawan0516" target="_blank" rel="noopener noreferrer" class="px-12 py-5 bg-primary rounded-2xl font-black uppercase tracking-widest text-sm hover:shadow-[0_0_40px_rgba(99,102,241,0.5)] transition-all transform hover:-translate-y-2 flex items-center group">
+                            <i class="fab fa-github mr-4 text-2xl transition-transform group-hover:rotate-12"></i> Github
+                        </a>
+                        <a href="#contact" class="px-12 py-5 bg-white/5 border border-white/10 rounded-2xl font-black uppercase tracking-widest text-sm hover:bg-white/10 transition-all transform hover:-translate-y-2 flex items-center group">
+                            Connect <i class="fas fa-arrow-right ml-4 text-primary transition-transform group-hover:translate-x-2"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="reveal-right relative flex justify-center">
+                    <div class="absolute -inset-20 bg-primary/10 rounded-full blur-[120px] animate-pulse"></div>
+                    <div class="relative z-10 p-5 md:p-10 border border-white/10 rounded-full bg-white/3 backdrop-blur-2xl animate-float">
+                        <div class="w-72 h-72 md:w-137.5 md:h-137.5 rounded-full overflow-hidden border-8 border-white/5 shadow-2xl relative">
+                            <img src="/images/profile_image.jpg" alt="Pawan" class="w-full h-full object-cover grayscale brightness-110 hover:grayscale-0 transition-all duration-1000 transform hover:scale-105">
+                            <div class="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-dark/40"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-32 px-6 md:px-12 lg:px-24 bg-white/1">
+            <div class="container mx-auto">
+                <div class="flex flex-col lg:flex-row gap-24 items-center">
+                    <div class="lg:w-1/2 reveal-left relative">
+                        <div class="absolute -inset-10 bg-secondary/10 rounded-full blur-[100px]"></div>
+                        <div class="relative group">
+                            <div class="absolute -inset-4 bg-linear-to-tr from-primary/40 to-secondary/40 rounded-[3rem] blur-2xl group-hover:opacity-100 opacity-50 transition-opacity duration-700"></div>
+                            <img src="/images/a.image.jpg" alt="About" class="relative rounded-[3rem] shadow-2xl border border-white/10 hover:scale-[1.02] transition-transform duration-700 z-10" />
+                            <div class="absolute bottom-10 -right-10 bg-primary p-6 rounded-3xl shadow-2xl z-20 hidden md:block animate-bounce-slow">
+                                <i class="fas fa-quote-left text-white text-3xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 space-y-12 reveal-right text-center lg:text-left">
+                        <div class="space-y-6">
+                            <h3 class="text-primary font-black tracking-tighter text-5xl md:text-6xl italic">About Me!</h3>
+                            <div class="h-2 w-24 bg-primary rounded-full mx-auto lg:mx-0"></div>
+                        </div>
+                        <div class="text-white/70 leading-relaxed space-y-8 text-xl">
+                            <p>Hi, I'm <strong class="text-white font-black text-2xl">Pawan</strong>, a sincere student of <span class="text-primary italic">artificial intelligence</span>, dedicated to mastering the future. I approach the field with a sincere desire to learn, understand, and master the complex algorithms and concepts that drive AI.</p>
+                            <p>With a robust foundation in <span class="text-white font-bold border-b-2 border-primary/40">data structures and algorithms</span>, I build frontend development websites that are as functional as they are user-friendly.</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-8 pt-8">
+                            <div class="p-8 bg-white/5 rounded-[2.5rem] border border-white/10 hover:bg-white/10 transition-colors group">
+                                <h4 class="text-4xl font-black text-primary group-hover:scale-110 transition-transform">2+</h4>
+                                <p class="text-sm text-white/40 uppercase tracking-[0.2em] font-black mt-2">Years Experience</p>
+                            </div>
+                            <div class="p-8 bg-white/5 rounded-[2.5rem] border border-white/10 hover:bg-white/10 transition-colors group">
+                                <h4 class="text-4xl font-black text-primary group-hover:scale-110 transition-transform">15+</h4>
+                                <p class="text-sm text-white/40 uppercase tracking-[0.2em] font-black mt-2">Projects Done</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills Sub-section -->
+                <div class="mt-40 space-y-20">
+                    <div class="text-center space-y-6">
+                        <h3 class="text-4xl md:text-6xl font-black italic">Technical Arsenal</h3>
+                        <p class="text-white/40 max-w-2xl mx-auto text-lg">Technologies and tools I use to bring complex ideas to life.</p>
+                        <div class="h-1.5 w-20 bg-primary mx-auto rounded-full"></div>
+                    </div>
+                    <div class="flex items-center justify-end gap-3">
+                        <button id="arsenal-prev" type="button" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors flex items-center justify-center" aria-label="Previous skill card">
+                            <i class="fas fa-chevron-left text-primary"></i>
+                        </button>
+                        <button id="arsenal-next" type="button" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors flex items-center justify-center" aria-label="Next skill card">
+                            <i class="fas fa-chevron-right text-primary"></i>
+                        </button>
+                    </div>
+                    <div id="arsenal-scroller" class="arsenal-scroll flex gap-8 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4">
+                        <!-- Frontend -->
+                        <div class="arsenal-card snap-center shrink-0 w-[90%] md:w-[75%] lg:w-[48%] p-10 bg-white/3 rounded-[3.5rem] border border-white/10 hover:border-primary/40 transition-all duration-700 reveal group relative overflow-hidden">
+                            <div class="absolute -top-20 -right-20 w-64 h-64 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-colors"></div>
+                            <h4 class="text-2xl font-black mb-10 flex items-center group-hover:text-primary transition-colors">
+                                <i class="fas fa-layer-group mr-5 p-4 bg-primary/10 rounded-2xl"></i> Frontend Mastery
+                            </h4>
+                            <div class="grid grid-cols-3 gap-6">
+                                <div class="group/skill text-center">
+                                    <div class="aspect-square p-5 bg-dark rounded-3xl mb-3 flex items-center justify-center border border-white/5 group-hover/skill:border-primary/50 transition-all transform group-hover/skill:-translate-y-2">
+                                        <img src="/images/html icon.jpeg" alt="HTML" class="w-full h-full object-contain">
+                                    </div>
+                                    <span class="text-xs font-black text-white/30 uppercase tracking-[0.2em]">HTML5</span>
+                                </div>
+                                <div class="group/skill text-center">
+                                    <div class="aspect-square p-5 bg-dark rounded-3xl mb-3 flex items-center justify-center border border-white/5 group-hover/skill:border-primary/50 transition-all transform group-hover/skill:-translate-y-2">
+                                        <img src="/images/css icon.jpeg" alt="CSS" class="w-full h-full object-contain">
+                                    </div>
+                                    <span class="text-xs font-black text-white/30 uppercase tracking-[0.2em]">CSS3</span>
+                                </div>
+                                <div class="group/skill text-center">
+                                    <div class="aspect-square p-5 bg-dark rounded-3xl mb-3 flex items-center justify-center border border-white/5 group-hover/skill:border-primary/50 transition-all transform group-hover/skill:-translate-y-2">
+                                        <img src="/images/js icon.jpeg" alt="JavaScript" class="w-full h-full object-contain">
+                                    </div>
+                                    <span class="text-xs font-black text-white/30 uppercase tracking-[0.2em]">ES6+</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Core Programming -->
+                        <div class="arsenal-card snap-center shrink-0 w-[90%] md:w-[75%] lg:w-[48%] p-10 bg-white/3 rounded-[3.5rem] border border-white/10 hover:border-primary/40 transition-all duration-700 reveal delay-1 group relative overflow-hidden">
+                            <div class="absolute -top-20 -right-20 w-64 h-64 bg-secondary/5 rounded-full blur-3xl group-hover:bg-secondary/10 transition-colors"></div>
+                            <h4 class="text-2xl font-black mb-10 flex items-center group-hover:text-primary transition-colors">
+                                <i class="fas fa-terminal mr-5 p-4 bg-primary/10 rounded-2xl"></i> Core Programming
+                            </h4>
+                            <div class="grid grid-cols-3 gap-6">
+                                <div class="group/skill text-center">
+                                    <div class="aspect-square p-5 bg-dark rounded-3xl mb-3 flex items-center justify-center border border-white/5 group-hover/skill:border-primary/50 transition-all transform group-hover/skill:-translate-y-2">
+                                        <img src="/images/c icon.jpeg" alt="C" class="w-full h-full object-contain">
+                                    </div>
+                                    <span class="text-xs font-black text-white/30 uppercase tracking-[0.2em]">C</span>
+                                </div>
+                                <div class="group/skill text-center">
+                                    <div class="aspect-square p-5 bg-dark rounded-3xl mb-3 flex items-center justify-center border border-white/5 group-hover/skill:border-primary/50 transition-all transform group-hover/skill:-translate-y-2">
+                                        <img src="/images/cpp icon.jpeg" alt="C++" class="w-full h-full object-contain">
+                                    </div>
+                                    <span class="text-xs font-black text-white/30 uppercase tracking-[0.2em]">C++</span>
+                                </div>
+                                <div class="group/skill text-center">
+                                    <div class="aspect-square p-5 bg-dark rounded-3xl mb-3 flex items-center justify-center border border-white/5 group-hover/skill:border-primary/50 transition-all transform group-hover/skill:-translate-y-2">
+                                        <img src="/images/python icon.jpeg" alt="Python" class="w-full h-full object-contain">
+                                    </div>
+                                    <span class="text-xs font-black text-white/30 uppercase tracking-[0.2em]">Python</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Backend Mastery -->
+                        <div class="arsenal-card snap-center shrink-0 w-[90%] md:w-[75%] lg:w-[48%] p-10 bg-white/3 rounded-[3.5rem] border border-white/10 hover:border-primary/40 transition-all duration-700 reveal delay-2 group relative overflow-hidden">
+                            <div class="absolute -top-20 -right-20 w-64 h-64 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-colors"></div>
+                            <h4 class="text-2xl font-black mb-10 flex items-center group-hover:text-primary transition-colors">
+                                <i class="fas fa-server mr-5 p-4 bg-primary/10 rounded-2xl"></i> Backend Mastery
+                            </h4>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                                <span class="px-4 py-3 rounded-2xl bg-dark border border-white/10 text-xs font-black uppercase tracking-widest text-center">Node.js</span>
+                                <span class="px-4 py-3 rounded-2xl bg-dark border border-white/10 text-xs font-black uppercase tracking-widest text-center">Express.js</span>
+                                <span class="px-4 py-3 rounded-2xl bg-dark border border-white/10 text-xs font-black uppercase tracking-widest text-center">REST API</span>
+                                <span class="px-4 py-3 rounded-2xl bg-dark border border-white/10 text-xs font-black uppercase tracking-widest text-center">SQLite</span>
+                                <span class="px-4 py-3 rounded-2xl bg-dark border border-white/10 text-xs font-black uppercase tracking-widest text-center">MongoDB</span>
+                                <span class="px-4 py-3 rounded-2xl bg-dark border border-white/10 text-xs font-black uppercase tracking-widest text-center">Auth & CRUD</span>
+                            </div>
+                        </div>
+
+                        <!-- Tools -->
+                        <div class="arsenal-card snap-center shrink-0 w-[90%] md:w-[75%] lg:w-[48%] p-10 bg-white/3 rounded-[3.5rem] border border-white/10 hover:border-primary/40 transition-all duration-700 reveal delay-3 group relative overflow-hidden">
+                            <div class="absolute -top-20 -right-20 w-64 h-64 bg-secondary/5 rounded-full blur-3xl group-hover:bg-secondary/10 transition-colors"></div>
+                            <h4 class="text-2xl font-black mb-10 flex items-center group-hover:text-primary transition-colors">
+                                <i class="fas fa-toolbox mr-5 p-4 bg-primary/10 rounded-2xl"></i> BI & Productivity Tools
+                            </h4>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                                <span class="px-4 py-3 rounded-2xl bg-dark border border-white/10 text-xs font-black uppercase tracking-widest text-center"><i class="fas fa-chart-column mr-2 text-primary"></i>Power BI</span>
+                                <span class="px-4 py-3 rounded-2xl bg-dark border border-white/10 text-xs font-black uppercase tracking-widest text-center">Lumenore BI</span>
+                                <span class="px-4 py-3 rounded-2xl bg-dark border border-white/10 text-xs font-black uppercase tracking-widest text-center"><i class="fas fa-table mr-2 text-green-400"></i>Excel</span>
+                                <span class="px-4 py-3 rounded-2xl bg-dark border border-white/10 text-xs font-black uppercase tracking-widest text-center"><i class="fas fa-file-word mr-2 text-blue-400"></i>Word</span>
+                                <span class="px-4 py-3 rounded-2xl bg-dark border border-white/10 text-xs font-black uppercase tracking-widest text-center"><i class="fab fa-github mr-2 text-white"></i>GitHub</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements" class="py-24 px-6 md:px-24">
+            <div class="container mx-auto space-y-16">
+                <div class="text-center space-y-4">
+                    <h3 class="text-3xl md:text-5xl font-bold italic">Milestones & Moments</h3>
+                    <div class="h-1.5 w-24 bg-primary mx-auto rounded-full"></div>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Achievement Cards -->
+                    <div class="group relative overflow-hidden rounded-4xl border border-white/10 reveal">
+                        <img src="/images/i1.jpg" alt="School Fest" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-linear-to-t from-dark via-dark/40 to-transparent flex flex-col justify-end p-8">
+                            <h4 class="text-xl font-bold mb-2">School Fest</h4>
+                            <p class="text-sm text-white/70 line-clamp-2">There are far, far better things ahead than any we leave behind.</p>
+                        </div>
+                    </div>
+                    <div class="group relative overflow-hidden rounded-4xl border border-white/10 reveal delay-1">
+                        <img src="/images/i3.jpg" alt="Gds_Goodies" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-linear-to-t from-dark via-dark/40 to-transparent flex flex-col justify-end p-8">
+                            <h4 class="text-xl font-bold mb-2">Gds_Goodies</h4>
+                            <p class="text-sm text-white/70 line-clamp-2">The roots of education are bitter, but the fruit is sweet.</p>
+                        </div>
+                    </div>
+                    <div class="group relative overflow-hidden rounded-4xl border border-white/10 reveal delay-2">
+                        <img src="/images/i4.jpg" alt="Celebrity Face" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-linear-to-t from-dark via-dark/40 to-transparent flex flex-col justify-end p-8">
+                            <h4 class="text-xl font-bold mb-2">Celebrity Face</h4>
+                            <p class="text-sm text-white/70 line-clamp-2">Yesterday is gone. Tomorrow has not yet come. We have only today.</p>
+                        </div>
+                    </div>
+                    <div class="group relative overflow-hidden rounded-4xl border border-white/10 reveal">
+                        <img src="/images/i2.jpg" alt="Tech Workshop" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-linear-to-t from-dark via-dark/40 to-transparent flex flex-col justify-end p-8">
+                            <h4 class="text-xl font-bold mb-2">Tech Workshop</h4>
+                            <p class="text-sm text-white/70 line-clamp-2">Learning is a treasure that will follow its owner everywhere.</p>
+                        </div>
+                    </div>
+                    <div class="group relative overflow-hidden rounded-4xl border border-white/10 reveal delay-1">
+                        <img src="/images/i5.jpg" alt="Achievement Unlocked" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-linear-to-t from-dark via-dark/40 to-transparent flex flex-col justify-end p-8">
+                            <h4 class="text-xl font-bold mb-2">Recognition Day</h4>
+                            <p class="text-sm text-white/70 line-clamp-2">Success is not final, failure is not fatal: it is the courage to continue that counts.</p>
+                        </div>
+                    </div>
+                    <div class="group relative overflow-hidden rounded-4xl border border-white/10 reveal delay-2">
+                        <img src="/images/i6.jpg" alt="Team Project" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-linear-to-t from-dark via-dark/40 to-transparent flex flex-col justify-end p-8">
+                            <h4 class="text-xl font-bold mb-2">Collaboration Win</h4>
+                            <p class="text-sm text-white/70 line-clamp-2">Alone we can do so little; together we can do so much.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-24 px-6 md:px-24 bg-white/2">
+            <div class="container mx-auto space-y-16">
+                <div class="flex flex-col md:flex-row justify-between items-end gap-6">
+                    <div class="space-y-4">
+                        <h3 class="text-3xl md:text-5xl font-bold italic text-primary">Featured Work</h3>
+                        <p class="text-white/50 max-w-md">A selection of projects that showcase my technical journey and creative problem-solving.</p>
+                    </div>
+                    <a href="https://github.com/Pawan0516" target="_blank" rel="noopener noreferrer" class="text-primary font-bold hover:underline flex items-center">
+                        View All on Github <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                    </a>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-10">
+                    <!-- Project Card 1 -->
+                    <div class="group bg-white/5 rounded-[2.5rem] border border-white/10 overflow-hidden hover:border-primary/40 transition-all duration-500 reveal cursor-pointer" onclick="openProjectModal('spotify')">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="/images/download.jpeg" alt="Spotify Clone" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute top-6 left-6 flex gap-2">
+                                <span class="px-3 py-1 bg-dark/60 backdrop-blur-md rounded-full text-[10px] font-bold uppercase tracking-widest border border-white/10">Music App</span>
+                                <span class="px-3 py-1 bg-primary rounded-full text-[10px] font-bold uppercase tracking-widest">Featured</span>
+                            </div>
+                        </div>
+                        <div class="p-8 space-y-4">
+                            <h4 class="text-2xl font-bold group-hover:text-primary transition-colors italic">Spotify Clone</h4>
+                            <p class="text-white/60 line-clamp-2 leading-relaxed">Seamless audio playback with functional progress bar and volume control.</p>
+                            <div class="flex justify-between items-center pt-4 border-t border-white/5">
+                                <div class="flex gap-4 text-white/40">
+                                    <i class="fab fa-html5 hover:text-orange-500 transition-colors"></i>
+                                    <i class="fab fa-css3-alt hover:text-blue-500 transition-colors"></i>
+                                    <i class="fab fa-js hover:text-yellow-500 transition-colors"></i>
+                                </div>
+                                <span class="text-primary font-bold text-sm flex items-center">
+                                    Quick View <i class="fas fa-eye ml-2"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project Card 2 -->
+                    <div class="group bg-white/5 rounded-[2.5rem] border border-white/10 overflow-hidden hover:border-primary/40 transition-all duration-500 reveal delay-1 cursor-pointer" onclick="openProjectModal('ai-chatbot')">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="/images/profile_image.jpg" alt="AI Chatbot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute top-6 left-6 flex gap-2">
+                                <span class="px-3 py-1 bg-dark/60 backdrop-blur-md rounded-full text-[10px] font-bold uppercase tracking-widest border border-white/10">AI & ML</span>
+                            </div>
+                        </div>
+                        <div class="p-8 space-y-4">
+                            <h4 class="text-2xl font-bold group-hover:text-primary transition-colors italic">AI Chatbot</h4>
+                            <p class="text-white/60 line-clamp-2 leading-relaxed">Intelligent conversational agent built using Python and NLP techniques.</p>
+                            <div class="flex justify-between items-center pt-4 border-t border-white/5">
+                                <div class="flex gap-4 text-white/40">
+                                    <i class="fab fa-python hover:text-blue-400 transition-colors"></i>
+                                    <i class="fas fa-brain hover:text-pink-400 transition-colors"></i>
+                                </div>
+                                <span class="text-primary font-bold text-sm flex items-center">
+                                    Quick View <i class="fas fa-eye ml-2"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project Card 3 -->
+                    <div class="group bg-white/5 rounded-[2.5rem] border border-white/10 overflow-hidden hover:border-primary/40 transition-all duration-500 reveal cursor-pointer" onclick="openProjectModal('portfolio')">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="/images/a.image.jpg" alt="Portfolio Website" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute top-6 left-6 flex gap-2">
+                                <span class="px-3 py-1 bg-dark/60 backdrop-blur-md rounded-full text-[10px] font-bold uppercase tracking-widest border border-white/10">Web Design</span>
+                                <span class="px-3 py-1 bg-secondary rounded-full text-[10px] font-bold uppercase tracking-widest">New</span>
+                            </div>
+                        </div>
+                        <div class="p-8 space-y-4">
+                            <h4 class="text-2xl font-bold group-hover:text-primary transition-colors italic">Portfolio Website</h4>
+                            <p class="text-white/60 line-clamp-2 leading-relaxed">Modern, responsive portfolio built with Express.js, Tailwind CSS, and glassmorphism effects.</p>
+                            <div class="flex justify-between items-center pt-4 border-t border-white/5">
+                                <div class="flex gap-4 text-white/40">
+                                    <i class="fab fa-node-js hover:text-green-500 transition-colors"></i>
+                                    <i class="fas fa-database hover:text-blue-500 transition-colors"></i>
+                                    <i class="fab fa-css3-alt hover:text-blue-400 transition-colors"></i>
+                                </div>
+                                <span class="text-primary font-bold text-sm flex items-center">
+                                    Quick View <i class="fas fa-eye ml-2"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project Card 4 -->
+                    <div class="group bg-white/5 rounded-[2.5rem] border border-white/10 overflow-hidden hover:border-primary/40 transition-all duration-500 reveal delay-1 cursor-pointer" onclick="openProjectModal('weather-app')">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="/images/ach.img.jpg" alt="Weather Dashboard" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute top-6 left-6 flex gap-2">
+                                <span class="px-3 py-1 bg-dark/60 backdrop-blur-md rounded-full text-[10px] font-bold uppercase tracking-widest border border-white/10">API Integration</span>
+                            </div>
+                        </div>
+                        <div class="p-8 space-y-4">
+                            <h4 class="text-2xl font-bold group-hover:text-primary transition-colors italic">Weather Dashboard</h4>
+                            <p class="text-white/60 line-clamp-2 leading-relaxed">Real-time weather tracking app with location-based forecasts and interactive data visualization.</p>
+                            <div class="flex justify-between items-center pt-4 border-t border-white/5">
+                                <div class="flex gap-4 text-white/40">
+                                    <i class="fab fa-react hover:text-cyan-400 transition-colors"></i>
+                                    <i class="fas fa-cloud hover:text-blue-300 transition-colors"></i>
+                                    <i class="fas fa-chart-line hover:text-green-400 transition-colors"></i>
+                                </div>
+                                <span class="text-primary font-bold text-sm flex items-center">
+                                    Quick View <i class="fas fa-eye ml-2"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project Card 5 -->
+                    <div class="group bg-white/5 rounded-[2.5rem] border border-white/10 overflow-hidden hover:border-primary/40 transition-all duration-500 reveal delay-4 cursor-pointer" onclick="openProjectModal('amazon-clone-2')">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="/images/profile_image.jpg" alt="Amazon Clone" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute top-6 left-6 flex gap-2">
+                                <span class="px-3 py-1 bg-dark/60 backdrop-blur-md rounded-full text-[10px] font-bold uppercase tracking-widest border border-white/10">Amazon Clone</span>
+                            </div>
+                        </div>
+                        <div class="p-8 space-y-4">
+                            <h4 class="text-2xl font-bold group-hover:text-primary transition-colors italic">Amazon Clone</h4>
+                            <p class="text-white/60 line-clamp-2 leading-relaxed">A full-featured e-commerce website clone of Amazon, built using React, Redux, and Firebase for the frontend, and Node.js, Express.js, and MongoDB for the backend. Features include product catalog, user authentication, shopping cart, and payment processing.</p>
+                            <div class="flex justify-between items-center pt-4 border-t border-white/5">
+                                <div class="flex gap-4 text-white/40">
+                                    <i class="fab fa-python hover:text-blue-400 transition-colors"></i>
+                                </div>
+                                <span class="text-primary font-bold text-sm flex items-center">
+                                    Quick View <i class="fas fa-eye ml-2"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section id="blog" class="py-24 px-6 md:px-24">
+            <div class="container mx-auto space-y-16">
+                <div class="text-center space-y-4">
+                    <h3 class="text-3xl md:text-5xl font-bold tracking-tighter italic">Latest Articles</h3>
+                    <div class="h-1.5 w-16 bg-primary mx-auto rounded-full"></div>
+                    <a href="/articles" class="inline-flex items-center text-sm font-bold px-4 py-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-colors">
+                        <i class="fas fa-book-open mr-2"></i> View All Articles
+                    </a>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="p-10 bg-white/5 rounded-[3rem] border border-white/10 hover:border-primary/20 transition-all reveal group">
+                        <span class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-4 block">Tech Insights • Feb 10, 2026</span>
+                        <h4 class="text-2xl font-bold mb-4 group-hover:text-primary transition-colors italic">Mastering Express.js</h4>
+                        <p class="text-white/60 leading-relaxed mb-8">Why I switched my portfolio from Flask to Express and the benefits of the Node ecosystem.</p>
+                        <a href="/articles/mastering-expressjs" class="inline-flex items-center text-sm font-bold border-b-2 border-primary/30 pb-1 hover:border-primary transition-all">
+                            Read Article <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                        </a>
+                    </div>
+                    <div class="p-10 bg-white/5 rounded-[3rem] border border-white/10 hover:border-primary/20 transition-all reveal delay-1 group">
+                        <span class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-4 block">Future Tech • Feb 5, 2026</span>
+                        <h4 class="text-2xl font-bold mb-4 group-hover:text-primary transition-colors italic">The Future of AI in Web</h4>
+                        <p class="text-white/60 leading-relaxed mb-8">Exploring how LLMs like GPT are transforming the way we build and maintain websites.</p>
+                        <a href="/articles/future-of-ai-in-web" class="inline-flex items-center text-sm font-bold border-b-2 border-primary/30 pb-1 hover:border-primary transition-all">
+                            Read Article <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GitHub Integration Section -->
+        <section id="github" class="py-24 px-6 md:px-24 bg-white/2">
+            <div class="container mx-auto">
+                <div class="max-w-4xl mx-auto p-12 bg-linear-to-br from-white/5 to-white/2 rounded-[3rem] border border-white/10 text-center space-y-8 reveal">
+                    <div class="w-20 h-20 bg-primary/10 rounded-3xl flex items-center justify-center mx-auto border border-primary/20">
+                        <i class="fab fa-github text-4xl text-primary"></i>
+                    </div>
+                    <div class="space-y-4">
+                        <h3 class="text-3xl font-bold italic">Open Source Contribution</h3>
+                        <p class="text-white/50 max-w-xl mx-auto">Check out my latest repositories, contributions, and coding activity on GitHub.</p>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-6">
+                        <a href="https://github.com/Pawan0516" target="_blank" rel="noopener noreferrer" class="px-8 py-4 bg-white text-dark font-bold rounded-2xl hover:bg-primary hover:text-white transition-all transform hover:-translate-y-1">
+                            Follow @Pawan0516
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificates Section -->
+        <section id="certificates" class="py-24 px-6 md:px-24">
+            <div class="container mx-auto space-y-16">
+                <div class="space-y-4">
+                    <h3 class="text-3xl md:text-5xl font-bold italic">Certifications</h3>
+                    <p class="text-white/50">Validated expertise in web technologies.</p>
+                    <a href="/certifications" class="inline-flex items-center gap-2 text-sm font-bold text-primary border-b border-primary/40 pb-1 hover:border-primary transition-colors">
+                        View Full Certifications
+                        <i class="fas fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+                <div class="flex items-center justify-end gap-3">
+                    <button id="cert-prev" type="button" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors flex items-center justify-center" aria-label="Previous certificate card">
+                        <i class="fas fa-chevron-left text-primary"></i>
+                    </button>
+                    <button id="cert-next" type="button" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors flex items-center justify-center" aria-label="Next certificate card">
+                        <i class="fas fa-chevron-right text-primary"></i>
+                    </button>
+                </div>
+                <div class="cert-scroll-shell">
+                <div id="cert-scroller" class="cert-scroll cert-scroll-reflect flex gap-8 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4">
+                    <!-- Certificate Cards -->
+                    <div class="cert-card snap-center shrink-0 w-[88%] md:w-[48%] lg:w-[32%] bg-white/5 rounded-[2.5rem] border border-white/10 p-4 reveal group">
+                        <div class="relative h-48 overflow-hidden rounded-2xl mb-6">
+                            <img src="/images/Screenshot_29-3-2025_1129_.jpeg" alt="HTML5" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                        <div class="px-4 pb-4">
+                            <h4 class="text-lg font-bold mb-2">HTML5 Mastery</h4>
+                            <p class="text-xs text-white/50 leading-relaxed">Brief introduction to the web and semantic structuring.</p>
+                        </div>
+                    </div>
+                    <div class="cert-card snap-center shrink-0 w-[88%] md:w-[48%] lg:w-[32%] bg-white/5 rounded-[2.5rem] border border-white/10 p-4 reveal delay-1 group">
+                        <div class="relative h-48 overflow-hidden rounded-2xl mb-6">
+                            <img src="/images/Screenshot_29-3-2025_11137_.jpeg" alt="JavaScript" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                        <div class="px-4 pb-4">
+                            <h4 class="text-lg font-bold mb-2">Modern JavaScript</h4>
+                            <p class="text-xs text-white/50 leading-relaxed">Dynamic web applications and ES6+ features.</p>
+                        </div>
+                    </div>
+                    <div class="cert-card snap-center shrink-0 w-[88%] md:w-[48%] lg:w-[32%] bg-white/5 rounded-[2.5rem] border border-white/10 p-4 reveal delay-2 group">
+                        <div class="relative h-48 overflow-hidden rounded-2xl mb-6">
+                            <img src="/images/Screenshot_29-3-2025_11051_.jpeg" alt="CSS" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                        <div class="px-4 pb-4">
+                            <h4 class="text-lg font-bold mb-2">Advanced CSS3</h4>
+                            <p class="text-xs text-white/50 leading-relaxed">Selectors, animations, and responsive layout techniques.</p>
+                        </div>
+                    </div>
+                    <div class="cert-card snap-center shrink-0 w-[88%] md:w-[48%] lg:w-[32%] bg-white/5 rounded-[2.5rem] border border-white/10 p-4 reveal group">
+                        <div class="relative h-48 overflow-hidden rounded-2xl mb-6">
+                            <img src="/images/Deloitte.png" alt="Deloitte" class="w-full h-full object-contain bg-dark p-8 group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                        <div class="px-4 pb-4">
+                            <h4 class="text-lg font-bold mb-2">Data Analysis For job Simulation</h4>
+                            <p class="text-xs text-white/50 leading-relaxed">Practical data analysis techniques for real-world job scenarios.</p>
+                        </div>
+                    </div>
+                    <div class="cert-card snap-center shrink-0 w-[88%] md:w-[48%] lg:w-[32%] bg-white/5 rounded-[2.5rem] border border-white/10 p-4 reveal delay-1 group">
+                        <div class="relative h-48 overflow-hidden rounded-2xl mb-6">
+                            <img src="/images/E_Cell.png" alt="E-Cell" class="w-full h-full object-contain bg-dark p-8 group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                        <div class="px-4 pb-4">
+                            <h4 class="text-lg font-bold mb-2">E-Cell</h4>
+                            <p class="text-xs text-white/50 leading-relaxed">Entrepreneurship and innovation initiatives.</p>
+                        </div>
+                    </div>
+                    <div class="cert-card snap-center shrink-0 w-[88%] md:w-[48%] lg:w-[32%] bg-white/5 rounded-[2.5rem] border border-white/10 p-4 reveal delay-2 group">
+                        <div class="relative h-48 overflow-hidden rounded-2xl mb-6">
+                            <img src="/images/GuesssIndia.png" alt="Guesss India" class="w-full h-full object-contain bg-dark p-8 group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                        <div class="px-4 pb-4">
+                            <h4 class="text-lg font-bold mb-2">Guesss India</h4>
+                            <p class="text-xs text-white/50 leading-relaxed">Participation in quizzes and competitions to enhance analytical skills.</p>
+                        </div>
+                    </div>
+                    <div class="cert-card snap-center shrink-0 w-[88%] md:w-[48%] lg:w-[32%] bg-white/5 rounded-[2.5rem] border border-white/10 p-4 reveal group">
+                        <div class="relative h-48 overflow-hidden rounded-2xl mb-6">
+                            <img src="/images/Oracle.png" alt="Oracle Foundations Associate" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                        <div class="px-4 pb-4">
+                            <h4 class="text-lg font-bold mb-2">Oracle Foundations Associate</h4>
+                            <p class="text-xs text-white/50 leading-relaxed">Introduction to Oracle database concepts and administration.</p>
+                        </div>
+                    </div>
+                    <div class="cert-card snap-center shrink-0 w-[88%] md:w-[48%] lg:w-[32%] bg-white/5 rounded-[2.5rem] border border-white/10 p-4 reveal delay-1 group">
+                        <div class="relative h-48 overflow-hidden rounded-2xl mb-6">
+                            <img src="/images/GFG160.png" alt="GFG 160 Days Challenge" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                        <div class="px-4 pb-4">
+                            <h4 class="text-lg font-bold mb-2">GFG 160 Days Challenge of coding certification</h4>
+                            <p class="text-xs text-white/50 leading-relaxed">Comprehensive coding challenge to improve problem-solving skills.</p>
+                        </div>
+                    </div>
+                    <div class="cert-card snap-center shrink-0 w-[88%] md:w-[48%] lg:w-[32%] bg-white/5 rounded-[2.5rem] border border-white/10 p-4 reveal delay-2 group">
+                        <div class="relative h-48 overflow-hidden rounded-2xl mb-6">
+                            <img src="/images/Lumenore.png" alt="Lumenore Additional Features" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                        <div class="px-4 pb-4">
+                            <h4 class="text-lg font-bold mb-2">Lumenore Additional Features Certification</h4>
+                            <p class="text-xs text-white/50 leading-relaxed">Advanced features and functionalities of the Lumenore platform.</p>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 px-6 md:px-24 bg-white/2">
+            <div class="container mx-auto">
+                <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16">
+                    <div class="space-y-8 reveal-left">
+                        <h3 class="text-4xl md:text-6xl font-black italic text-primary">Let's Connect!</h3>
+                        <p class="text-white/60 text-lg leading-relaxed">Have a project in mind or just want to say hi? Feel free to reach out. I'm always open to new opportunities and collaborations.</p>
+                        <div class="space-y-6 pt-6">
+                            <div class="flex items-center gap-6 group">
+                                <div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary border border-primary/20 group-hover:bg-primary group-hover:text-white transition-all">
+                                    <i class="fas fa-envelope text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-white/40 uppercase font-bold tracking-widest">Email Me</p>
+                                    <p class="font-bold">pawanermar123@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-6 group">
+                                <div class="w-14 h-14 bg-secondary/10 rounded-2xl flex items-center justify-center text-secondary border border-secondary/20 group-hover:bg-secondary group-hover:text-white transition-all">
+                                    <i class="fas fa-location-dot text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-white/40 uppercase font-bold tracking-widest">Location</p>
+                                    <p class="font-bold">Bhopal, Madhya Pradesh, India</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/5 p-10 rounded-[3rem] border border-white/10 reveal-right">
+                        <form id="contactForm" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label class="text-xs font-bold text-white/40 uppercase tracking-widest ml-2">Name</label>
+                                    <input type="text" name="name" required class="w-full bg-dark/50 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-primary transition-colors" placeholder="" />
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-xs font-bold text-white/40 uppercase tracking-widest ml-2">Email</label>
+                                    <input type="email" name="email" required class="w-full bg-dark/50 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-primary transition-colors" placeholder="" />
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-white/40 uppercase tracking-widest ml-2">Subject</label>
+                                <input type="text" name="subject" class="w-full bg-dark/50 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-primary transition-colors" placeholder="Project Inquiry" />
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-white/40 uppercase tracking-widest ml-2">Message</label>
+                                <textarea name="message" required class="w-full bg-dark/50 border border-white/10 rounded-2xl px-6 py-4 h-40 focus:outline-none focus:border-primary transition-colors resize-none" placeholder="Your message here..."></textarea>
+                            </div>
+                            <button type="submit" id="submitBtn" class="w-full py-5 bg-primary rounded-2xl font-bold hover:shadow-[0_0_30px_rgba(99,102,241,0.3)] transition-all flex items-center justify-center group">
+                                Send Message <i class="fas fa-paper-plane ml-3 group-hover:translate-x-1 transition-transform"></i>
+                            </button>
+                        </form>
+                        <div id="submit-status" class="hidden mt-8 text-center p-6 bg-primary/10 rounded-3xl border border-primary/20">
+                            <h4 id="status-message" class="font-bold text-primary mb-4 text-2xl"></h4>
+                            <button onclick="location.reload()" class="text-sm font-bold border-b border-primary/30 pb-1">Send Another Message</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 md:px-24 border-t border-white/5 bg-dark">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="space-y-2 text-center md:text-left">
+                <h4 class="text-xl font-bold italic text-primary">Pawan Parmar</h4>
+                <p class="text-sm text-white/30 font-bold uppercase tracking-widest">&copy; 2026 All Rights Reserved</p>
+            </div>
+            <div class="flex gap-8">
+                <a href="https://github.com/Pawan0516" target="_blank" rel="noopener noreferrer" class="text-white/40 hover:text-primary transition-colors text-xl"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/pawan-parmar-a3a8702a5" target="_blank" rel="noopener noreferrer" class="text-white/40 hover:text-primary transition-colors text-xl"><i class="fab fa-linkedin"></i></a>
+                <a href="/admin/stats" class="text-white/40 hover:text-primary transition-colors text-xl"><i class="fas fa-chart-pie"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Modal -->
+    <div id="project-modal" class="fixed inset-0 z-100 flex items-center justify-center p-6 bg-dark/90 backdrop-blur-xl opacity-0 pointer-events-none transition-opacity duration-500">
+        <div class="modal-panel relative w-full max-w-4xl max-h-[90vh] bg-white/5 border border-white/10 rounded-[3rem] overflow-hidden shadow-2xl scale-95 transition-transform duration-500">
+            <button class="absolute top-8 right-8 z-10 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center backdrop-blur-md border border-white/10 transition-all" onclick="closeProjectModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modal-body" class="overflow-y-auto max-h-[90vh]">
+                <!-- Dynamic Content Here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/script.js"></script>
+</body>
+</html>
+
+

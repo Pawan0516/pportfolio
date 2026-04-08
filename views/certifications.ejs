@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certifications | Pawan Parmar</title>
+    <link rel="stylesheet" href="/css/tailwind.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-dark text-light font-['Poppins'] transition-colors duration-300 overflow-x-hidden">
+    <div id="custom-cursor" class="fixed w-2 h-2 bg-primary rounded-full pointer-events-none z-100 transition-transform duration-100 ease-out hidden md:block"></div>
+    <div id="custom-cursor-outline" class="fixed w-8 h-8 border border-primary/50 rounded-full pointer-events-none z-99 transition-all duration-300 ease-out hidden md:block"></div>
+    <canvas id="background-canvas" class="fixed top-0 left-0 w-full h-full -z-10 opacity-40"></canvas>
+
+    <header id="header" class="fixed top-0 left-0 w-full z-50 px-6 py-4 bg-dark/80 backdrop-blur-lg border-b border-white/5 flex justify-between items-center transition-all duration-500">
+        <h1 class="text-2xl font-bold bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent flex items-center">
+            Pawan Parmar
+        </h1>
+        <nav class="hidden md:flex items-center">
+            <ul class="flex items-center space-x-10">
+                <li><a href="/" class="nav-link text-sm font-semibold tracking-wide hover:text-primary transition-colors">Home</a></li>
+                <li><a href="/#about" class="nav-link text-sm font-semibold tracking-wide hover:text-primary transition-colors">About</a></li>
+                <li><a href="/#projects" class="nav-link text-sm font-semibold tracking-wide hover:text-primary transition-colors">Projects</a></li>
+                <li><a href="/certifications" class="nav-link text-sm font-semibold tracking-wide hover:text-primary transition-colors active">Certifications</a></li>
+                <li><a href="/#contact" class="nav-link text-sm font-semibold tracking-wide hover:text-primary transition-colors">Contact</a></li>
+            </ul>
+            <div class="h-6 w-px bg-white/10 mx-8"></div>
+            <button id="theme-toggle" class="p-2.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all group active:scale-95">
+                <i class="fas fa-moon text-primary group-hover:rotate-12 transition-transform"></i>
+            </button>
+        </nav>
+        <button id="mobile-menu-toggle" type="button" class="md:hidden p-2 text-2xl text-primary bg-white/5 rounded-xl border border-white/10 active:scale-90 transition-transform" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <div id="mobile-menu" class="fixed inset-0 z-50 bg-dark/95 backdrop-blur-xl opacity-0 pointer-events-none transition-opacity duration-300 md:hidden">
+        <div class="h-full px-6 pt-24 pb-10 flex flex-col">
+            <button id="mobile-menu-close" type="button" class="self-end p-3 text-xl text-primary bg-white/5 rounded-xl border border-white/10 mb-10" aria-label="Close navigation menu">
+                <i class="fas fa-times"></i>
+            </button>
+            <nav class="flex-1">
+                <ul class="space-y-6 text-2xl font-bold tracking-wide">
+                    <li><a href="/" class="mobile-nav-link nav-link block">Home</a></li>
+                    <li><a href="/#about" class="mobile-nav-link nav-link block">About</a></li>
+                    <li><a href="/#projects" class="mobile-nav-link nav-link block">Projects</a></li>
+                    <li><a href="/certifications" class="mobile-nav-link nav-link block">Certifications</a></li>
+                    <li><a href="/#contact" class="mobile-nav-link nav-link block">Contact</a></li>
+                </ul>
+            </nav>
+            <button id="theme-toggle-mobile" type="button" class="mt-10 py-4 rounded-2xl bg-white/5 border border-white/10 text-sm font-bold tracking-widest uppercase flex items-center justify-center gap-3">
+                <i class="fas fa-moon text-primary"></i> Toggle Theme
+            </button>
+        </div>
+    </div>
+
+    <main class="relative pt-28">
+        <section class="px-6 md:px-24 py-16">
+            <div class="container mx-auto text-center space-y-6">
+                <div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-[0.2em] uppercase reveal">
+                    <span class="flex h-2 w-2 rounded-full bg-primary animate-ping"></span>
+                    Verified Learning Journey
+                </div>
+                <h2 class="text-4xl md:text-6xl font-black italic reveal">Full Certifications Showcase</h2>
+                <p class="text-white/60 max-w-3xl mx-auto text-lg reveal delay-1">
+                    A complete collection of my certificates across web development, backend engineering, and programming fundamentals.
+                </p>
+            </div>
+        </section>
+
+        <section id="certificates" class="pb-24 px-6 md:px-24">
+            <div class="container mx-auto space-y-10">
+                <div class="flex items-center justify-end gap-3">
+                    <button id="cert-prev" type="button" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors flex items-center justify-center" aria-label="Previous certificate card">
+                        <i class="fas fa-chevron-left text-primary"></i>
+                    </button>
+                    <button id="cert-next" type="button" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors flex items-center justify-center" aria-label="Next certificate card">
+                        <i class="fas fa-chevron-right text-primary"></i>
+                    </button>
+                </div>
+
+                <div class="cert-scroll-shell reveal">
+                    <div id="cert-scroller" class="cert-scroll cert-scroll-reflect flex gap-8 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4">
+                        <div class="cert-card snap-center shrink-0 w-[88%] md:w-[48%] lg:w-[32%] bg-white/5 rounded-[2.5rem] border border-white/10 p-4 group">
+                            <div class="relative h-52 overflow-hidden rounded-2xl mb-6">
+                                <img src="/images/Screenshot_29-3-2025_1129_.jpeg" alt="HTML5 Mastery certificate" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            </div>
+                            <div class="px-4 pb-4 space-y-2">
+                                <h4 class="text-lg font-bold">HTML5 Mastery</h4>
+                                <p class="text-xs text-white/50 leading-relaxed">Semantic layout, web accessibility, and structured frontend architecture.</p>
+                            </div>
+                        </div>
+
+                        <div class="cert-card snap-center shrink-0 w-[88%] md:w-[48%] lg:w-[32%] bg-white/5 rounded-[2.5rem] border border-white/10 p-4 group">
+                            <div class="relative h-52 overflow-hidden rounded-2xl mb-6">
+                                <img src="/images/Screenshot_29-3-2025_11137_.jpeg" alt="Modern JavaScript certificate" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            </div>
+                            <div class="px-4 pb-4 space-y-2">
+                                <h4 class="text-lg font-bold">Modern JavaScript</h4>
+                                <p class="text-xs text-white/50 leading-relaxed">ES6+, asynchronous programming, and component-driven UI behavior.</p>
+                            </div>
+                        </div>
+
+                        <div class="cert-card snap-center shrink-0 w-[88%] md:w-[48%] lg:w-[32%] bg-white/5 rounded-[2.5rem] border border-white/10 p-4 group">
+                            <div class="relative h-52 overflow-hidden rounded-2xl mb-6">
+                                <img src="/images/Screenshot_29-3-2025_11051_.jpeg" alt="Advanced CSS3 certificate" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            </div>
+                            <div class="px-4 pb-4 space-y-2">
+                                <h4 class="text-lg font-bold">Advanced CSS3</h4>
+                                <p class="text-xs text-white/50 leading-relaxed">Animations, responsive systems, and modern utility-first styling.</p>
+                            </div>
+                        </div>
+
+                        <div class="cert-card snap-center shrink-0 w-[88%] md:w-[48%] lg:w-[32%] bg-white/5 rounded-[2.5rem] border border-white/10 p-4 group">
+                            <div class="relative h-52 overflow-hidden rounded-2xl mb-6">
+                                <img src="/images/Deloitte.png" alt="Data Analysis For Job Simulation certificate" class="w-full h-full object-contain bg-dark p-8 group-hover:scale-110 transition-transform duration-700">
+                            </div>
+                            <div class="px-4 pb-4 space-y-2">
+                                <h4 class="text-lg font-bold">Data Analysis For Job Simulation</h4>
+                                <p class="text-xs text-white/50 leading-relaxed">Practical data analysis techniques for real-world job scenarios.</p>
+                            </div>
+                        </div>
+
+                        <div class="cert-card snap-center shrink-0 w-[88%] md:w-[48%] lg:w-[32%] bg-white/5 rounded-[2.5rem] border border-white/10 p-4 group">
+                            <div class="relative h-52 overflow-hidden rounded-2xl mb-6">
+                                <img src="/images/E_Cell.png" alt="E-Cell certificate" class="w-full h-full object-contain bg-dark p-8 group-hover:scale-110 transition-transform duration-700">
+                            </div>
+                            <div class="px-4 pb-4 space-y-2">
+                                <h4 class="text-lg font-bold">E-Cell</h4>
+                                <p class="text-xs text-white/50 leading-relaxed">Entrepreneurship and innovation initiatives.</p>
+                            </div>
+                        </div>
+
+                        <div class="cert-card snap-center shrink-0 w-[88%] md:w-[48%] lg:w-[32%] bg-white/5 rounded-[2.5rem] border border-white/10 p-4 group">
+                            <div class="relative h-52 overflow-hidden rounded-2xl mb-6">
+                                <img src="/images/GuesssIndia.png" alt="Guesss India certificate" class="w-full h-full object-contain bg-dark p-8 group-hover:scale-110 transition-transform duration-700">
+                            </div>
+                            <div class="px-4 pb-4 space-y-2">
+                                <h4 class="text-lg font-bold">Guesss India</h4>
+                                <p class="text-xs text-white/50 leading-relaxed">Participation in quizzes and competitions to enhance analytical skills.</p>
+                            </div>
+                        </div>
+
+                        <div class="cert-card snap-center shrink-0 w-[88%] md:w-[48%] lg:w-[32%] bg-white/5 rounded-[2.5rem] border border-white/10 p-4 group">
+                            <div class="relative h-52 overflow-hidden rounded-2xl mb-6">
+                                <img src="/images/Oracle.png" alt="Oracle Foundations Associate certificate" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            </div>
+                            <div class="px-4 pb-4 space-y-2">
+                                <h4 class="text-lg font-bold">Oracle Foundations Associate</h4>
+                                <p class="text-xs text-white/50 leading-relaxed">Core database concepts, SQL fundamentals, and Oracle platform overview.</p>
+                            </div>
+                        </div>
+
+                        <div class="cert-card snap-center shrink-0 w-[88%] md:w-[48%] lg:w-[32%] bg-white/5 rounded-[2.5rem] border border-white/10 p-4 group">
+                            <div class="relative h-52 overflow-hidden rounded-2xl mb-6">
+                                <img src="/images/GFG160.png" alt="GFG 160 Days Challenge" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            </div>
+                            <div class="px-4 pb-4 space-y-2">
+                                <h4 class="text-lg font-bold">GFG 160 Days Challenge</h4>
+                                <p class="text-xs text-white/50 leading-relaxed">Comprehensive problem-solving and algorithmic thinking development.</p>
+                            </div>
+                        </div>
+
+                        <div class="cert-card snap-center shrink-0 w-[88%] md:w-[48%] lg:w-[32%] bg-white/5 rounded-[2.5rem] border border-white/10 p-4 group">
+                            <div class="relative h-52 overflow-hidden rounded-2xl mb-6">
+                                <img src="/images/Lumenore.png" alt="Lumenore Additional Features" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            </div>
+                            <div class="px-4 pb-4 space-y-2">
+                                <h4 class="text-lg font-bold">Lumenore Additional Features</h4>
+                                <p class="text-xs text-white/50 leading-relaxed">Enhanced functionality and user experience improvements.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center pt-8">
+                    <a href="/" class="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-primary text-white font-black uppercase tracking-widest text-sm hover:shadow-[0_0_32px_rgba(99,102,241,0.35)] transition-all">
+                        <i class="fas fa-arrow-left"></i>
+                        Back To Portfolio
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 px-6 md:px-24 border-t border-white/5 bg-dark">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="space-y-2 text-center md:text-left">
+                <h4 class="text-xl font-bold italic text-primary">Pawan Parmar</h4>
+                <p class="text-sm text-white/30 font-bold uppercase tracking-widest">&copy; 2026 All Rights Reserved</p>
+            </div>
+            <div class="flex gap-8">
+                <a href="https://github.com/Pawan0516" target="_blank" rel="noopener noreferrer" class="text-white/40 hover:text-primary transition-colors text-xl"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>
